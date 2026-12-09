@@ -1,7 +1,65 @@
-[gd_scene format=3 uid="uid://bjsf3q6hvbyji"]
+[gd_scene format=4 uid="uid://bjsf3q6hvbyji"]
 
 [ext_resource type="Script" uid="uid://bw6i3hhxf0ai7" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://drxlaekcy0mo6" path="res://sprites/knight.png" id="1_v0iea"]
+[ext_resource type="Texture2D" uid="uid://dlyw7woscmlll" path="res://sprites/S3/knightV3.png" id="2_6t5aa"]
+[ext_resource type="PackedScene" uid="uid://2rl3n0f8p642" path="res://Scenes/attack_effect.tscn" id="4_vgqql"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypfnu"]
+atlas = ExtResource("2_6t5aa")
+region = Rect2(0, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xuaoq"]
+atlas = ExtResource("2_6t5aa")
+region = Rect2(32, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wohnl"]
+atlas = ExtResource("2_6t5aa")
+region = Rect2(64, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_36dho"]
+atlas = ExtResource("2_6t5aa")
+region = Rect2(96, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpa8y"]
+atlas = ExtResource("2_6t5aa")
+region = Rect2(128, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sbwqj"]
+atlas = ExtResource("2_6t5aa")
+region = Rect2(160, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yh6i2"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(0, 225, 32, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nv4vc"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(32, 225, 32, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gxox"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(64, 225, 32, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11gg7"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(96, 225, 32, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwi16"]
+atlas = ExtResource("2_6t5aa")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sweqm"]
+atlas = ExtResource("2_6t5aa")
+region = Rect2(32, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ph33w"]
+atlas = ExtResource("2_6t5aa")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ldla"]
+atlas = ExtResource("2_6t5aa")
+region = Rect2(96, 192, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
 atlas = ExtResource("1_v0iea")
@@ -119,6 +177,63 @@ region = Rect2(224, 96, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_ypfnu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xuaoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wohnl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_36dho")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qpa8y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sbwqj")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yh6i2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nv4vc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gxox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11gg7")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwi16")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sweqm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ph33w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ldla")
+}],
+"loop": 1,
+"name": &"hit_damage",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_cvnsp")
 }, {
 "duration": 1.0,
@@ -161,7 +276,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"jump",
-"speed": 8.0
+"speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -220,17 +335,31 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_cvnsp"]
 radius = 5.0
 
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_vgqql"]
+data = PackedByteArray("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")
+format = 3
+
 [node name="Player" type="CharacterBody2D" unique_id=1221860582]
-position = Vector2(0, -1)
 script = ExtResource("1_cvnsp")
+attack_effect_scene = ExtResource("4_vgqql")
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=987092367]
 position = Vector2(0, -3)
 sprite_frames = SubResource("SpriteFrames_v0iea")
-animation = &"jump"
+animation = &"attack"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=734555999]
 position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_cvnsp")
+
+[node name="AttackRay" type="RayCast2D" parent="." unique_id=70691388]
+position = Vector2(0, 6)
+target_position = Vector2(40, 0)
+collision_mask = 2
+
+[node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=1159733145]
+stream = SubResource("AudioStreamWAV_vgqql")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

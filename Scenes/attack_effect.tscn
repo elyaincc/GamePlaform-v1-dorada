@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://2rl3n0f8p642"]
+
+[ext_resource type="Texture2D" uid="uid://ch75dywfpm65b" path="res://effects/Effects atlas.png" id="1_2irha"]
+[ext_resource type="Script" uid="uid://cau73oxok4jyo" path="res://Scripts/attack_effect.gd" id="1_5deos"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jhuot"]
+radius = 11.0
+
+[node name="Attack_effect" type="Area2D" unique_id=130811395]
+script = ExtResource("1_5deos")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=296845329]
+rotation = 3.1415927
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_2irha")
+region_enabled = true
+region_rect = Rect2(0, 712, 248, 152)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1872331718]
+position = Vector2(22, -7)
+shape = SubResource("CircleShape2D_jhuot")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1652022022]

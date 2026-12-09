@@ -3,8 +3,11 @@ extends Area2D
 @onready var timer: Timer = $Timer
 
 func _on_body_entered(body: Node2D) -> void:
-	print("HAZ MUERTO")
-	timer.start()
+	if body is FV_PLAYER:
+		body.fall_into_void()
+	
+	#print("HAZ MUERTO")
+	#timer.start()
 
 
 func _on_timer_timeout() -> void:
